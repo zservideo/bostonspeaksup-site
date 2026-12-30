@@ -1,13 +1,17 @@
 name: Publish bostonspeaksup.com
 
-# Publishes public/ to GitHub Pages on every push, and checks the podcast feed about every 20 minutes.
+# Publishes public/ to GitHub Pages on every push, and checks the podcast feed on a schedule:
+# several times on Tuesday and Thursday mornings (episodes come out at 5 AM Eastern), and once a day otherwise.
+# Keep the schedule light: every run counts as at least a minute of the account's GitHub Actions usage.
 # A new or changed episode is saved to public/episodes.json, then the site is published again.
 # Those commits also keep the schedule on: GitHub switches it off after 60 days without repository activity.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "7,27,47 * * * *"
+    - cron: "7,37 9-10 * * 2,4"
+    - cron: "17 11 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch:
 
 permissions:
