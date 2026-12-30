@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boston Speaks Up podcast</title>
+<meta name="description" content="Conversations with the people building Boston. Hosted by Zach Servideo. New episodes Tuesdays and Thursdays on Apple Podcasts and Spotify.">
+<link rel="canonical" href="https://bostonspeaksup.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://bostonspeaksup.com/">
+<meta property="og:title" content="Boston Speaks Up podcast"><meta property="og:description" content="Conversations with the people building Boston. New episodes Tuesdays and Thursdays.">
+<meta property="og:image" content="https://bostonspeaksup.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Boston Speaks Up cover art with a microphone on Zakim Bridge cables">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#002221">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#002221;--teal:#00a39a;--ground:#fafaf8;--soft:#a9c4c1;--line:#1f4947}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink)}
+body{margin:0;color:var(--ground);font:17px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.art{background:var(--ground)}
+.art img{display:block;width:100%;height:auto;aspect-ratio:1}
+main{padding:32px 20px 48px;max-width:640px;margin:auto}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,8.4vw,46px);line-height:1.12}
+h2{font-size:24px;line-height:1.2;margin:44px 0 6px}
+p{margin:12px 0 0;color:var(--soft)}p a{color:var(--ground)}
+a{color:inherit;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 8px}
+.main a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 12px;border-radius:10px;background:var(--teal);color:var(--ink);font-weight:750;font-size:18px;text-decoration:none;text-align:center}
+.main a:hover{background:#19bdb3}
+.more{display:flex;flex-wrap:wrap;gap:0 24px}
+.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+ol,ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+li a{font-weight:650;text-decoration:none;overflow-wrap:anywhere}li a:hover{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px}
+.top a{font-size:21px;line-height:1.35}
+#flist{margin-top:16px;border-top:4px solid var(--teal);background:#0b3331;border-radius:0 0 10px 10px;padding:4px 18px}#flist li:last-child{border:0}
+.blurb{margin:8px 0 0;font-size:16px;color:var(--ground)}
+.fam li{display:block}.fam a{display:inline-flex;align-items:center;min-height:44px;font-size:19px;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px}
+small{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+button{width:52px;height:52px;border-radius:50%;border:2px solid var(--teal);background:none;color:var(--ground);cursor:pointer;display:grid;place-items:center;padding:0}
+.top button,button[aria-pressed=true]{background:var(--teal);color:var(--ink)}
+button svg{width:20px;height:20px;fill:currentColor}
+:focus-visible{outline:3px solid var(--ground);outline-offset:3px}
+footer{margin-top:44px;font-size:15px;color:var(--soft)}footer a,footer h2{color:var(--ground)}
+#bar{position:fixed;inset:auto 0 0;background:var(--ground);color:var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:4px solid var(--teal)}
+#bar p{margin:0 0 6px;color:var(--ink);font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar audio{display:block;width:100%;height:40px}
+.playing main{padding-bottom:150px}
+@media(min-width:900px){
+ body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .art{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end}
+ .art img{height:auto}
+ main{margin:0;padding:clamp(48px,9vh,96px) clamp(32px,5vw,88px) 64px;max-width:760px}
+}
+@media(min-width:900px) and (min-aspect-ratio:2/1){body{grid-template-columns:100vh minmax(0,1fr)}}
+</style></head><body>
+<div class="art"><img src="/cover.jpg" width="1400" height="1400" alt="Boston Speaks Up. A Servidz original, produced by Value Creation Labs."></div>
+<main>
+<h1>Conversations with the people building Boston.</h1>
+<p>Hosted by Zach Servideo, founder of <a href="https://servidz.com/">Servidz</a>. Produced by <a href="https://www.valuecreationlabs.co/">Value Creation Labs</a>. New episodes Tuesdays and Thursdays.</p>
+<nav aria-label="Listen"><div class="main"><a href="https://podcasts.apple.com/us/podcast/boston-speaks-up/id1441158587">Apple Podcasts</a><a href="https://open.spotify.com/show/4fzTG6l3YEK1pS96heNKX7">Spotify</a></div>
+<div class="more"><a href="https://soundcloud.com/bostonspeaksup">SoundCloud</a><a href="https://www.youtube.com/@bostonspeaksup">YouTube</a><a href="https://feeds.soundcloud.com/users/soundcloud:users:527336478/sounds.rss">RSS</a></div></nav>
+<section id="feat" aria-labelledby="rv" hidden><h2 id="rv">Featured: the Revisit series</h2><p>Past conversations worth another listen: shorter cuts, each with a new intro from Zach.</p><ol id="flist"></ol></section>
+<section aria-labelledby="ep"><h2 id="ep">Latest episodes</h2><ol id="list"></ol><p id="note">Loading the latest episodes...</p></section>
+<section aria-labelledby="fam"><h2 id="fam">More from Zach</h2><ul class="fam">
+<li><a href="https://servidz.com/">Servidz</a><small>A modern family office. Boston Speaks Up is a Servidz original.</small></li>
+<li><a href="https://www.valuecreationlabs.co/">Value Creation Labs</a><small>A digital-first design studio and venture lab. Producer of the show.</small></li>
+<li><a href="https://gocoflo.com/">CoFlo</a><small>Free pop-up coworking on Boston's North Shore.</small></li>
+<li><a href="https://forsured.ai/">Forsured</a><small>Zach's latest tech venture as a co-founder: software that tracks contractor insurance for construction teams.</small></li></ul></section>
+<footer><h2>Follow the show</h2><div class="more"><a href="https://www.instagram.com/bostonspeaksup/">Instagram</a><a href="https://www.linkedin.com/company/boston-speaks-up">LinkedIn</a><a href="https://www.facebook.com/BostonSpeaksUp/">Facebook</a></div></footer>
+</main>
+<div id="bar" hidden><p id="now"></p><audio id="audio" controls preload="none"></audio></div>
+<script>{
+const $=i=>document.getElementById(i),A=$('audio');
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>';
+const all='<a href="https://soundcloud.com/bostonspeaksup">';let cur=null;const btns=[];
+const mins=s=>{const[h=0,m=0,x=0]=String(s).split(':').map(Number);return Math.max(1,Math.round(h*60+m+x/60))+' min'};
+const paint=()=>btns.forEach(({b,e})=>{const on=e===cur&&!A.paused;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Pause ':'Play ')+e.title);b.innerHTML=on?PAUSE:PLAY});
+for(const v of ['play','pause','ended'])A.addEventListener(v,paint);
+A.addEventListener('error',()=>{if(cur)$('now').textContent='This episode would not load here. Try Apple Podcasts or Spotify.'});
+const toggle=e=>{if(e===cur&&!A.paused){A.pause();return}if(e!==cur){cur=e;A.src=e.audio;$('now').textContent=e.title;$('bar').hidden=false;document.body.classList.add('playing')}A.play().catch(()=>{})};
+fetch('/episodes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(({episodes,featured=[]})=>{
+ const row=(e,list,top)=>{const li=document.createElement('li'),b=document.createElement('button'),d=document.createElement('div'),a=document.createElement('a'),s=document.createElement('small');
+  b.type='button';b.onclick=()=>toggle(e);a.href=e.link;a.textContent=e.title;
+  s.textContent=new Date(e.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'})+', '+mins(e.length);
+  d.append(a,s);if(top)li.className='top';
+  if(top&&e.blurb){const p=document.createElement('p');p.className='blurb';p.textContent=e.blurb;d.append(p)}
+  li.append(b,d);$(list).append(li);btns.push({b,e})};
+ featured.forEach((e,i)=>row(e,'flist',!i));
+ if(featured.length){$('feat').hidden=false;$('ep').textContent='More episodes'}
+ episodes.forEach((e,i)=>row(e,'list',!i&&!featured.length));
+ paint();$('note').innerHTML=all+'See every episode</a>'
+}).catch(()=>{$('note').innerHTML='The episode list is not loading right now. '+all+'Listen on SoundCloud</a> or pick an app above.'});
+}</script></body></html>
