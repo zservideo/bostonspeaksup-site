@@ -206,7 +206,7 @@ function panel(){
   <h3>Closest conversations</h3><ul class="list">${e.rel.map(r=>link(by[r[0]],r[1]+(r[2]?'. '+r[2]:''))).join('')}</ul>`
  }else if(st.focus){const e=by[st.focus],an=answersOf(e)
   h=`<button class="x" type="button" data-close>Back to map</button><p class="num">${num(e)}, ${when(e.d)}</p><h2 tabindex="-1">${esc(e.n)}</h2><p><b>${esc(e.o)}</b></p><p>${esc(e.s)}</p>
-  <div class="btns">${e.u?`<button type="button" class="btn" data-audio="${esc(e.u)}" data-title="${esc(e.n)}">Play</button>`:''}<a class="btn alt" href="${url('episodes/'+e.g+'/')}">Listen</a>${v?vPlay():''}</div>
+  <div class="btns">${e.u?`<button type="button" class="btn" data-audio="${esc(e.u)}" data-title="${esc(e.n)}">Play</button>`:''}<a class="btn alt" href="${url('episodes/'+e.g+'/')}">Read and listen</a>${v?vPlay():''}</div>
   ${an.length?`<h3>What they said</h3>${an.map(a=>`<p><a href="#question-${a.q.id}">${esc(a.q.q)}</a><br>${esc(a.x)} <span class="num">at ${stamp(a.ts)}</span></p>`).join('')}`:''}
   <h3>Closest conversations</h3><ul class="list">${e.rel.map(r=>link(by[r[0]],r[1]+(r[2]?'. '+r[2]:''))).join('')}</ul>
   <h3>Topics</h3><div class="chips">${e.t.map(t=>`<a href="#topic-${t}">${esc(topicBy[t].name)}</a>`).join('')}</div>`
