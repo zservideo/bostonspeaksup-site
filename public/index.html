@@ -91,4 +91,4 @@ fetch('episodes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.jso
  episodes.forEach((e,i)=>row(e,'list',!i&&!featured.length));
  paint();$('note').innerHTML=all+'See every episode</a>'
 }).catch(()=>{$('note').innerHTML='The episode list is not loading right now. '+all+'Listen on SoundCloud</a> or pick an app above.'});
-}</script></body></html>
+}</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "49116dd429b64262a1da17ec8c9c107c"}'></script><!-- End Cloudflare Web Analytics --></body></html>
