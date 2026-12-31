@@ -28,7 +28,13 @@ export function parse(xml, limit = 6, maxFeatured = 3) {
     .sort((a, b) => b.date.localeCompare(a.date));
   const featured = all.filter((e) => /^revisit\b/i.test(e.title)).slice(0, maxFeatured);
   const episodes = all.filter((e) => !featured.includes(e)).slice(0, limit).map(({ blurb, ...e }) => e);
-  return { episodes, featured };
+  // Every Revisit, by the number of the episode it goes back to, so that episode's page can show it.
+  const revisits = {};
+  for (const e of all) {
+    const n = /^revisit\b/i.test(e.title) && e.title.match(/\(Ep\.?\s*(\d{1,3})\)/i)?.[1];
+    if (n) revisits[n.padStart(3, "0")] ??= e;
+  }
+  return { episodes, featured, revisits };
 }
 
 // If the feed is down or empty this fails, and the last good episodes.json stays in place.

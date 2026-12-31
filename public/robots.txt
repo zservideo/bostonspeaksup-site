@@ -1,0 +1,5 @@
+# Search engines and AI companies are welcome to read and learn from this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://bostonspeaksup.com/sitemap.xml
