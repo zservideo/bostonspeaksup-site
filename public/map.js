@@ -4,8 +4,8 @@ const $=s=>document.querySelector(s),TAU=Math.PI*2,D=document.documentElement.da
 const app=$('.mapapp'),stage=$('.stage'),full=app.classList.contains('full')
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
-let DB,eps=[],by={},topics=[],topicBy={},questions=[],qBy={}
-let st={view:'topics',topic:null,q:null,focus:null}
+let DB,eps=[],revs=[],revBy={},by={},topics=[],topicBy={},questions=[],qBy={}
+let st={view:'topics',topic:null,q:null,focus:null,rev:null}
 let W=0,H=0,headH=68,dpr=1,hover=null,depth=still?.25:.55,zoom=1,panX=0,panY=0,rush=0,paused=still
 const moving=()=>!paused,mobile=()=>W<=820
 const url=p=>root+p+tail
@@ -17,9 +17,9 @@ const initials=e=>e.names.length>1?String(e.names.length):e.names[0].replace('Dr
 
 function ringSVG(e){let p='';for(let i=0;i<60;i++){const a=i/60*TAU-Math.PI/2,v=.06+e.v[i]/9*.34,c=Math.cos(a),s=Math.sin(a);p+=`M${(c*58).toFixed(1)} ${(s*58).toFixed(1)}L${(c*(58+v*110)).toFixed(1)} ${(s*(58+v*110)).toFixed(1)}`}
  return `<svg class="ring" viewBox="-104 -104 208 208" aria-hidden="true"><path d="${p}" stroke="#00a39a" stroke-width="4"/><circle r="52" fill="#002221"/><text y="17" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fafaf8">${esc(initials(e))}</text></svg>`}
-function sprite(e,bar){
+function sprite(e,bar,disc='#002221'){
  const c=document.createElement('canvas');c.width=c.height=224;const g=c.getContext('2d');g.translate(112,112)
- g.fillStyle='#002221';g.beginPath();g.arc(0,0,106,0,TAU);g.fill()
+ g.fillStyle=disc;g.beginPath();g.arc(0,0,106,0,TAU);g.fill()
  g.strokeStyle=bar;g.lineWidth=5
  for(let i=0;i<60;i++){const a=i/60*TAU-Math.PI/2,v=5+e.v[i]/9*40;g.beginPath();g.moveTo(Math.cos(a)*60,Math.sin(a)*60);g.lineTo(Math.cos(a)*(60+v),Math.sin(a)*(60+v));g.stroke()}
  return c
@@ -80,6 +80,7 @@ function area(){
  if(m)return open?{x:6,y:8,w:W-12,h:Math.max(150,Math.min(H,innerHeight*.48-headH)-14)}:{x:6,y:116,w:W-12,h:H-124}
  return{x:20,y:80,w:W-40-(open?400:0),h:H-94}
 }
+const timeline=()=>[...eps,...revs].sort((a,b)=>a.d.localeCompare(b.d))
 function setT(e,x,y,r,a=1,lab=0){e.tx=x;e.ty=y;e.tr=r;e.ta=a;e.lab=lab}
 function ringPos(n,A,rad,inner){ /* n items on one or two ellipses filling the area */
  const out=[],cx=A.x+A.w/2,cy=A.y+A.h/2
@@ -96,6 +97,7 @@ function dust(list,t){ /* everyone else drifts out to a far spiral, still visibl
 function layout(t){
  const A=area(),m=mobile(),cx=A.x+A.w/2,cy=A.y+A.h/2;hubs=[];labels=[]
  eye.tx=cx;eye.ty=cy;eye.tf=st.focus?1:0
+ for(const e of revs){const b=e.base;setT(e,b.tx??cx,b.ty??cy,4,0)} /* Revisits show in the timeline only */
  if(st.focus){
   const f=by[st.focus],rel=f.rel.map(r=>by[r[0]]),R=m?Math.min(A.h*.135,48):Math.min(A.h*.17,112)
   dust(eps.filter(e=>e!==f&&!rel.includes(e)),t);setT(f,cx,cy,R,1,0)
@@ -129,11 +131,11 @@ function layout(t){
    const mem=q.a.map(a=>by[a[0]]).filter(e=>e.home===q.id);mem.forEach((e,j)=>{used.add(e);const a=j/mem.length*TAU+(i%2?-1:1)*t*.04;setT(e,x+Math.cos(a)*96*S,y+Math.sin(a)*96*S,12*S)})})
   dust(eps.filter(e=>!used.has(e)),t);return
  }
- /* time: one spiral, oldest in the centre */
+ /* time: one spiral, oldest in the centre. Revisits count as episodes of the year they came out. */
  const turns=m?4.6:3.7,rx=A.w/2-(m?16:46),ry=A.h/2-(m?18:34),P=[];let len=0
  for(let i=0;i<=900;i++){const f=.16+.84*i/900,a=f*turns*TAU+t*.012,x=cx+Math.cos(a)*rx*f,y=cy+Math.sin(a)*ry*f;if(i)len+=Math.hypot(x-P[i-1][0],y-P[i-1][1]);P.push([x,y,len])}
- const step=len/(eps.length-1);let j=0,yr=''
- eps.forEach((e,i)=>{while(j<900&&P[j][2]<step*i)j++;const [x,y]=P[j];setT(e,x,y,Math.min(19,step*.31));if(e.d.slice(0,4)!==yr){yr=e.d.slice(0,4);const L=Math.hypot(x-cx,y-cy)||1,o=m?17:34;labels.push({x:x-(x-cx)/L*o,y:y-(y-cy)/L*o*.9,t:yr,s:m?13:18,w:80,year:1})}})
+ const all=timeline(),step=len/(all.length-1);let j=0,yr=''
+ all.forEach((e,i)=>{while(j<900&&P[j][2]<step*i)j++;const [x,y]=P[j];setT(e,x,y,Math.min(19,step*.31));if(e.d.slice(0,4)!==yr){yr=e.d.slice(0,4);const L=Math.hypot(x-cx,y-cy)||1,o=m?22:34;labels.push({x:x-(x-cx)/L*o,y:y-(y-cy)/L*o*.9,t:yr,s:m?13:18,w:80,year:1})}})
 }
 
 /* drawing */
@@ -146,7 +148,7 @@ function big(e,k,t){ /* the guest in the centre is drawn live, bars breathing sl
  g.font=`${k*.86}px Anton, Impact, sans-serif`;g.fillStyle='#fafaf8';g.textAlign='center';g.textBaseline='middle';g.fillText(initials(e),0,k*.06);g.restore()}
 let boxes=[]
 function name(e){
- const m=mobile(),s=m?13:14,t=m?last(e):e.names.length>1?last(e):e.n;g.font=`600 ${s}px Inter, sans-serif`;g.textAlign='center';g.textBaseline='top'
+ const m=mobile(),s=m?13:14,t=(m?last(e):e.names.length>1?last(e):e.n)+(e.rev?', Revisit':'');g.font=`600 ${s}px Inter, sans-serif`;g.textAlign='center';g.textBaseline='top'
  const L=wrap(t,m?96:130).slice(0,2),w=Math.max(...L.map(x=>g.measureText(x).width));let y=e.y+e.r+3,x=Math.max(w/2+6,Math.min(e.x,W-w/2-6));const h=L.length*(s+3)
  const b=[x-w/2-4,y-1,x+w/2+4,y+h];if(e!==hover&&boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))return
  boxes.push(b);g.fillStyle='rgba(0,34,33,.86)';g.fillRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);g.fillStyle='#fafaf8';L.forEach((q,i)=>g.fillText(q,x,y+1+i*(s+3)))
@@ -159,7 +161,7 @@ function draw(t){
  const title=labels.find(l=>!l.year);if(title)plate(title.x,title.y,title.w*.92,.96)
  for(const h of hubs)if(h.id&&!h.q){g.strokeStyle='rgba(0,163,154,.5)';g.lineWidth=1;g.beginPath();for(const e of topicBy[h.id].primary){g.moveTo(h.x,h.y);g.lineTo(e.x,e.y)}g.stroke();g.fillStyle='#002221';g.beginPath();g.arc(h.x,h.y,38*h.s,0,TAU);g.fill()}
  if(hover&&!st.focus&&st.view==='topics'&&!st.topic)for(const tp of hover.t.slice(1)){const h=hubs.find(x=>x.id===tp);if(h)cables(hover,h,40*h.s)}
- const order=[...eps].sort((a,b)=>a.a-b.a||a.r-b.r)
+ const order=[...eps,...revs].filter(e=>e.a>.02).sort((a,b)=>a.a-b.a||a.r-b.r)
  for(const e of order){
   const on=e===hover,k=e.r*(on?1.25:1),s=k/60*112;g.globalAlpha=e.a
   if(e.id===st.focus)big(e,k,t)
@@ -185,7 +187,7 @@ function frame(now){
  if(!seen||document.hidden||paused&&now>until)return
  if(!paused){clock+=dt;rush*=Math.pow(.25,dt);phase+=dt*(.55+rush*5)}
  layout(clock);const k=still?1:1-Math.pow(.02,dt)
- for(const e of eps){e.x+=(e.tx-e.x)*k;e.y+=(e.ty-e.y)*k;e.r+=(e.tr-e.r)*k;e.a+=(e.ta-e.a)*k}
+ for(const e of[...eps,...revs]){e.x+=(e.tx-e.x)*k;e.y+=(e.ty-e.y)*k;e.r+=(e.tr-e.r)*k;e.a+=(e.ta-e.a)*k}
  eye.x+=(eye.tx-eye.x)*k;eye.y+=(eye.ty-eye.y)*k;eye.f+=(eye.tf-eye.f)*k
  drawGL();draw(clock)
 }
@@ -197,9 +199,14 @@ const answersOf=e=>questions.flatMap(q=>q.a.filter(a=>a[0]===e.id).map(a=>({q,ts
 const stamp=t=>t.replace(/^00:0?/,'')
 function panel(){
  const p=$('#panel');let h=''
- if(st.focus){const e=by[st.focus],an=answersOf(e)
+ const v=st.focus&&revBy[st.focus],vPlay=(main)=>`<button type="button" class="btn${main?'':' alt'}" data-audio="${esc(v.audio)}" data-title="${esc(v.title)}">Play the Revisit</button>`
+ if(st.focus&&st.rev&&v){const e=by[st.focus]
+  h=`<button class="x" type="button" data-close>Back to map</button><p class="num">Revisit, ${when(v.d)}</p><h2 tabindex="-1">${esc(e.n)}</h2><p>A shorter cut of ${/^\d/.test(e.id)?num(e):'this conversation'}, from ${when(e.d)}, with a new introduction from Zach.</p>${v.blurb?`<p>${esc(v.blurb)}</p>`:''}
+  <div class="btns">${vPlay(true)}<a class="btn alt" href="#guest-${e.id}">The original conversation</a></div>
+  <h3>Closest conversations</h3><ul class="list">${e.rel.map(r=>link(by[r[0]],r[1]+(r[2]?'. '+r[2]:''))).join('')}</ul>`
+ }else if(st.focus){const e=by[st.focus],an=answersOf(e)
   h=`<button class="x" type="button" data-close>Back to map</button><p class="num">${num(e)}, ${when(e.d)}</p><h2 tabindex="-1">${esc(e.n)}</h2><p><b>${esc(e.o)}</b></p><p>${esc(e.s)}</p>
-  <div class="btns">${e.u?`<button type="button" class="btn" data-audio="${esc(e.u)}" data-title="${esc(e.n)}">Play</button>`:''}<a class="btn alt" href="${url('episodes/'+e.g+'/')}">Listen</a></div>
+  <div class="btns">${e.u?`<button type="button" class="btn" data-audio="${esc(e.u)}" data-title="${esc(e.n)}">Play</button>`:''}<a class="btn alt" href="${url('episodes/'+e.g+'/')}">Listen</a>${v?vPlay():''}</div>
   ${an.length?`<h3>What they said</h3>${an.map(a=>`<p><a href="#question-${a.q.id}">${esc(a.q.q)}</a><br>${esc(a.x)} <span class="num">at ${stamp(a.ts)}</span></p>`).join('')}`:''}
   <h3>Closest conversations</h3><ul class="list">${e.rel.map(r=>link(by[r[0]],r[1]+(r[2]?'. '+r[2]:''))).join('')}</ul>
   <h3>Topics</h3><div class="chips">${e.t.map(t=>`<a href="#topic-${t}">${esc(topicBy[t].name)}</a>`).join('')}</div>`
@@ -214,9 +221,10 @@ function panel(){
 
 /* the address bar holds the state, so Back works and any view can be shared */
 function route(first){
- const m=location.hash.slice(1).match(/^(topics|questions|time|guest|topic|question)(?:-(.+))?$/);if(!m&&location.hash.length>1)return
+ const m=location.hash.slice(1).match(/^(topics|questions|time|guest|revisit|topic|question)(?:-(.+))?$/);if(!m&&location.hash.length>1)return
  const[,k='topics',v]=m||[],n={...st}
- if(k==='guest'&&by[v])n.focus=v
+ n.rev=k==='revisit'||null
+ if((k==='guest'||k==='revisit')&&by[v])n.focus=v
  else if(k==='topic'&&topicBy[v]){n.view='topics';n.topic=v;n.focus=null}
  else if(k==='question'&&qBy[v]){n.view='questions';n.q=v;n.focus=null}
  else{n.view=['time','questions'].includes(k)?k:'topics';n.topic=n.q=n.focus=null}
@@ -232,7 +240,7 @@ function up(){if(st.focus){st.view==='topics'&&st.topic?go('topic-'+st.topic):st
 /* pointer, wheel, keys */
 const at=ev=>{const b=cv.getBoundingClientRect();return[ev.clientX-b.left,ev.clientY-b.top]}
 const world=ev=>{const[x,y]=at(ev);return[(x-panX-W/2)/zoom+W/2,(y-panY-H/2)/zoom+H/2]}
-function pick(ev,touch){const[x,y]=world(ev);let best=null,bd=1e9;for(const e of eps){const d=Math.hypot(e.x-x,e.y-y),lim=Math.max(e.r*1.6,touch?(st.view==='time'?18:e.a<.6?0:22):10);if(d<lim&&d<bd){bd=d;best=e}}return best}
+function pick(ev,touch){const[x,y]=world(ev);let best=null,bd=1e9;for(const e of st.view==='time'&&!st.focus?timeline():eps){const d=Math.hypot(e.x-x,e.y-y),lim=Math.max(e.r*1.6,touch?(st.view==='time'?18:e.a<.6?0:22):10);if(d<lim&&d<bd){bd=d;best=e}}return best}
 const pickHub=ev=>{const[x,y]=world(ev);return hubs.find(h=>h.id&&Math.hypot(h.x-x,h.y-y)<h.r*1.05)}
 let ptr=new Map(),moved=0,pinch=0
 cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)moved=0})
@@ -244,7 +252,7 @@ cv.addEventListener('pointermove',e=>{wake()
 cv.addEventListener('pointerleave',()=>{if(!ptr.size&&hover){hover=null;wake()}})
 const end=e=>{const one=ptr.size===1;ptr.delete(e.pointerId);pinch=0;if(!one||moved>6||e.type!=='pointerup')return
  const small=mobile()&&hubs.some(h=>h.id)&&zoom<1.6&&!st.focus,h=pickHub(e),n=small&&h?null:pick(e,e.pointerType==='touch')
- if(n)n.id===st.focus?location.assign(url('episodes/'+n.g+'/')):go('guest-'+n.id);else if(h)go((h.q?'question-':'topic-')+h.id)}
+ if(n?.rev)go('revisit-'+n.base.id);else if(n)n.id===st.focus?location.assign(url('episodes/'+n.g+'/')):go('guest-'+n.id);else if(h)go((h.q?'question-':'topic-')+h.id)}
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)
 // On the home page the wheel scrolls the page; on the full map it zooms.
 cv.addEventListener('wheel',e=>{if(!full&&!e.ctrlKey)return;e.preventDefault();wake();const[x,y]=at(e),z=Math.max(.7,Math.min(5,zoom*Math.exp(-e.deltaY*.0015))),r=z/zoom;panX=(x-W/2)*(1-r)+panX*r;panY=(y-H/2)*(1-r)+panY*r;zoom=z},{passive:false})
@@ -266,6 +274,15 @@ q.onkeydown=e=>{if(e.key==='Enter'){const a=$('#hits a');if(a&&!$('#hits').hidde
 document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('#hits').hidden=true})
 addEventListener('hashchange',route);addEventListener('popstate',route)
 
+// Revisits join the timeline by themselves: the publishing workflow adds each new one to episodes.json from the podcast feed.
+async function loadRevisits(){try{
+ const{revisits={}}=await(await fetch(root+'episodes.json',{cache:'no-cache'})).json()
+ for(const[id,x]of Object.entries(revisits)){const b=by[id];if(!b)continue
+  const v={...b,id:'revisit-'+id,rev:1,base:b,d:new Date(x.date).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),x:b.x,y:b.y,r:2,a:0,cool:sprite(b,'#fafaf8','#00a39a'),hot:sprite(b,'#002221','#00a39a')}
+  revs.push(v);revBy[id]={...x,d:v.d}}
+ if(st.focus&&revBy[st.focus])panel();wake(4000)
+}catch(e){console.error(e)}}
+
 async function start(){
  const r=await fetch(root+'map.json');if(!r.ok)throw Error(r.status)
  DB=await r.json();eps=DB.eps;topics=DB.topics;questions=DB.questions
@@ -276,7 +293,7 @@ async function start(){
  resize();for(const e of eps){e.x=W/2;e.y=H/2}eye.x=W/2;eye.y=H/2;initGL()
  try{await Promise.race([Promise.all([document.fonts.load('20px Anton'),document.fonts.load('600 14px Inter')]),new Promise(r=>setTimeout(r,2500))])}catch{}
  new ResizeObserver(resize).observe(stage);new IntersectionObserver(([x])=>{seen=x.isIntersecting}).observe(stage)
- route(true);requestAnimationFrame(frame)
+ route(true);requestAnimationFrame(frame);loadRevisits()
 }
 start().catch(e=>{console.error(e);app.classList.add('failed')})
 }
